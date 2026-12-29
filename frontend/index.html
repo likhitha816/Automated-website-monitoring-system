@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebWatch | Website Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+            <h2>WebWatch</h2>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#websites" class="nav-link">◎ Websites</a>
+            <a href="#history" class="nav-link">◷ History</a>
+            <a href="#alerts" class="nav-link">♧ Alerts</a>
+            <a href="#analytics" class="nav-link">▥ Analytics</a>
+            <a href="#reports" class="nav-link">▤ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-info">
+                <span class="system-dot"></span>
+                Monitoring System
+                <small>Intern 2 Dashboard</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Website Monitoring Dashboard</h1>
+                <p>Monitor website performance and availability</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <span id="connectionStatus"
+                      class="connection-status disconnected">
+                    Backend Disconnected
+                </span>
+
+                <button id="refreshBtn" class="secondary-btn" type="button">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Here is your monitoring summary.</p>
+                </div>
+
+                <button id="demoDataBtn" class="primary-btn" type="button">
+                    + Load Demo Data
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">◎</div>
+                    <p>Total Websites</p>
+                    <h2 id="totalWebsites">0</h2>
+                    <small>Tracked websites</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Online Websites</p>
+                    <h2 id="onlineWebsites">0</h2>
+                    <small>Currently available</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <p>Offline Websites</p>
+                    <h2 id="offlineWebsites">0</h2>
+                    <small>Currently unavailable</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">↗</div>
+                    <p>Uptime Percentage</p>
+                    <h2 id="uptimePercentage">0%</h2>
+                    <small>Based on latest status</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Average Response</p>
+                    <h2 id="averageResponseTime">0 ms</h2>
+                    <small>Response performance</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pink">♧</div>
+                    <p>Total Alerts</p>
+                    <h2 id="totalAlerts">0</h2>
+                    <small>Generated notifications</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEBSITE STATUS -->
+        <section id="websites" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Website Status</h2>
+                    <p>Latest availability information</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div id="websiteList">
+                    <p class="empty-state">Loading websites...</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section id="history" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Historical Monitoring Data</h2>
+                    <p>Previously recorded website checks</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Website</th>
+                                <th>Status</th>
+                                <th>Response Time</th>
+                                <th>Checked At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyList">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    Loading history...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALERTS -->
+        <section id="alerts" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Alert Notifications</h2>
+                    <p>Website downtime and performance alerts</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div id="alertList">
+                    <p class="empty-state">Loading alerts...</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Performance Analytics</h2>
+                    <p>Website response-time analysis</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <h3>Response Time Trend</h3>
+
+                <canvas id="responseChart"
+                        width="900"
+                        height="300">
+                </canvas>
+
+                <div id="responseTimeList" class="response-list">
+                    <p class="empty-state">Loading analytics...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section id="reports" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Report Generation</h2>
+                    <p>Download your monitoring reports</p>
+                </div>
+            </div>
+
+            <div class="report-grid">
+
+                <div class="content-card report-card">
+                    <div class="report-icon">📊</div>
+
+                    <h3>CSV Report</h3>
+
+                    <p>
+                        Download historical monitoring records
+                        in CSV format.
+                    </p>
+
+                    <button id="downloadCsvBtn"
+                            class="primary-btn"
+                            type="button">
+                        Download CSV
+                    </button>
+                </div>
+
+
+                <div class="content-card report-card">
+                    <div class="report-icon">📄</div>
+
+                    <h3>PDF Report</h3>
+
+                    <p>
+                        Download dashboard statistics and
+                        monitoring history in PDF format.
+                    </p>
+
+                    <button id="downloadPdfBtn"
+                            class="primary-btn"
+                            type="button">
+                        Download PDF
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>
+                WebWatch Website Monitoring System
+                | Automated Monitoring Project
+            </p>
+            <small>Dashboard for Intern 2 modules</small>
+        </footer>
+
+    </main>
+
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
