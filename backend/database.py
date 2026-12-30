@@ -35,6 +35,14 @@ def init_db():
                 is_read INTEGER DEFAULT 0
             )
         """)
+                # Store website content hashes
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS content_hashes (
+                website_url TEXT PRIMARY KEY,
+                content_hash TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        """)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_history_url_time ON monitoring_history(website_url, checked_at)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_alerts_created ON alerts(created_at)")
 
@@ -104,3 +112,32 @@ def get_previous_result(website_url):
             WHERE website_url=? ORDER BY id DESC LIMIT 1
         """, (website_url,)).fetchone()
         return dict(row) if row else None
+
+def get_content_hash(website_url):
+    """Retrieve the previously stored content hash."""
+
+    with get_connection() as conn:
+        row = conn.execute("""
+            SELECT content_hash
+            FROM content_hashes
+            WHERE website_url = ?
+        """, (website_url,)).fetchone()
+
+        return row["content_hash"] if row else None
+
+
+def save_content_hash(website_url, content_hash):
+    """Insert or update a website's content hash."""
+
+    updated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    with get_connection() as conn:
+        conn.execute("""
+            INSERT INTO content_hashes
+            (website_url, content_hash, updated_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(website_url)
+            DO UPDATE SET
+                content_hash = excluded.content_hash,
+                updated_at = excluded.updated_at
+        """, (website_url, content_hash, updated_at))

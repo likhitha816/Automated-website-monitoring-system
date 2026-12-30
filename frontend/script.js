@@ -5,6 +5,11 @@ const API_BASE_URL = "http://127.0.0.1:5000";
 document.addEventListener("DOMContentLoaded", () => {
     initializeDashboard();
     setupEventListeners();
+
+    // Automatically refresh dashboard every 30 seconds
+    setInterval(() => {
+        initializeDashboard();
+    }, 30000);
 });
 
 // Connect to Flask backend
